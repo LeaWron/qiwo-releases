@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "models": [
+    {
+      "id": "wanxiang-lts-zh-hans",
+      "filename": "wanxiang-lts-zh-hans.gram",
+      "size": 383928364,
+      "sha256": "9dee9f9135e46dd953cfd4d233d566d839f2447738503d6047211b2313ef8bf6",
+      "url": "https://github.com/amzxyz/rime-wanxiang-data/releases/download/LTS/wanxiang-lts-zh-hans.gram",
+      "mirror_prefixes": [
+        "https://your-mirror.example/"
+      ],
+      "mirror_configuration": {
+        "example": "https://your-mirror.example/",
+        "usage": "Prefix the original URL; opt-in only. Use --grammar-mirror PREFIX or QIWO_GRAMMAR_MIRROR. No mirror is selected automatically.",
+        "example_only": true
+      },
+      "grammar_config": {
+        "language": "wanxiang-lts-zh-hans",
+        "collocation_max_length": 6,
+        "collocation_min_length": 2,
+        "collocation_penalty": -14,
+        "non_collocation_penalty": -6,
+        "weak_collocation_penalty": -100,
+        "rear_penalty": -18
+      }
+    }
+  ]
+}
