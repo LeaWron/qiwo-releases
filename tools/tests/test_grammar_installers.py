@@ -85,7 +85,7 @@ class Installers(unittest.TestCase):
                 tree = tmp / 'linux'
                 tree.mkdir()
                 script = tree / 'install-linux.sh'
-                text = (ROOT / 'qiwo-lin/install-linux.sh').read_text()
+                text = (ROOT / 'qiwo-ibus/install-linux.sh').read_text()
                 executable(tree / 'scripts/setup-linux-deps.sh', '#!/bin/bash\nexit 0\n')
                 executable(tools / 'uname', '#!/bin/bash\necho Linux\n')
                 if not shutil.which('sha256sum'):

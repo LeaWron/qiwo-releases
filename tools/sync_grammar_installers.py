@@ -21,7 +21,7 @@ def outputs():
     template = (ROOT / 'qiwo-releases/tools/templates/grammar-install.sh').read_text()
     block = BEGIN + '\n' + template.replace('@CONSTANTS@', constants).replace('@CONFIG@', config.rstrip()) + END
     result = {}
-    for relative in ['qiwo-lin/install-linux.sh', 'qiwo-mac/scripts/install-from-release.sh']:
+    for relative in ['qiwo-ibus/install-linux.sh', 'qiwo-mac/scripts/install-from-release.sh']:
         path = ROOT / relative
         text = path.read_text()
         if BEGIN in text:
