@@ -94,6 +94,62 @@
       ]
     },
     {
+      "tag_name": "companion-v0.1.19",
+      "html_url": "https://github.com/LeaWron/qiwo-releases/releases/tag/companion-v0.1.19",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "companion-manifest.json",
+          "size": 1231,
+          "digest": "sha256:bf96c80d84cd4eaee16246b37bbb9c18fa2d827897d78f29d63393cc851b1daf",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/companion-v0.1.19/companion-manifest.json"
+        },
+        {
+          "name": "qiwo-companion_0.1.19_amd64.AppImage",
+          "size": 89360888,
+          "digest": "sha256:e23fbbe0ea5d1b499532cb109c8d3b1b312c004fff1c1ec1c7c8c2e7666b6cc2",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/companion-v0.1.19/qiwo-companion_0.1.19_amd64.AppImage"
+        },
+        {
+          "name": "qiwo-companion_0.1.19_amd64.deb",
+          "size": 6225080,
+          "digest": "sha256:c398397e994b04ccc829b6bb78c4732cf2261e0eef9eb8995abf333018287d96",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/companion-v0.1.19/qiwo-companion_0.1.19_amd64.deb"
+        },
+        {
+          "name": "qiwo-companion_0.1.19_linux-bin.tar.gz",
+          "size": 5963649,
+          "digest": "sha256:4a6a37e8c71a4fd5452f451f315ff9740b62406e63015a98a36de8b189a6cf6b",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/companion-v0.1.19/qiwo-companion_0.1.19_linux-bin.tar.gz"
+        },
+        {
+          "name": "qiwo-companion_0.1.19_macos-app.tar.gz",
+          "size": 9513264,
+          "digest": "sha256:273b2d2744b5cbd0ec6c2bbf5f60c79b9f0947d57d80a2c364bb9c359f2c81a8",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/companion-v0.1.19/qiwo-companion_0.1.19_macos-app.tar.gz"
+        },
+        {
+          "name": "qiwo-companion_0.1.19_portable.exe",
+          "size": 15645184,
+          "digest": "sha256:cbdf3e76c9599a13a1e0f16af369e5d7b883abbcbee1ccb0bf66a4052304e5f9",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/companion-v0.1.19/qiwo-companion_0.1.19_portable.exe"
+        },
+        {
+          "name": "qiwo-companion_0.1.19_universal.dmg",
+          "size": 9603867,
+          "digest": "sha256:50e5d9159f5c40b19e5efae65e85e5d478418a442579eaa935ccb4d5dcf00361",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/companion-v0.1.19/qiwo-companion_0.1.19_universal.dmg"
+        },
+        {
+          "name": "qiwo-companion_0.1.19_x64-setup.exe",
+          "size": 3982919,
+          "digest": "sha256:3758734305766cbbd5692dbc514375d996986c9a8d768fa413409ad80e009a2c",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/companion-v0.1.19/qiwo-companion_0.1.19_x64-setup.exe"
+        }
+      ]
+    },
+    {
       "tag_name": "mac-v0.1.7",
       "html_url": "https://github.com/LeaWron/qiwo-releases/releases/tag/mac-v0.1.7",
       "draft": false,
