@@ -2,6 +2,98 @@
   "schema": 1,
   "releases": [
     {
+      "tag_name": "optional-dicts-v1-32807835203b4670",
+      "html_url": "https://github.com/LeaWron/qiwo-releases/releases/tag/optional-dicts-v1-32807835203b4670",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "optional-dicts.json",
+          "size": 9842,
+          "digest": "sha256:ca4d7b8ac27937533e204c48868973a10940d4debe1c268a92f2749440b2de36",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/optional-dicts-v1-32807835203b4670/optional-dicts.json"
+        },
+        {
+          "name": "qiwo-optional-animal.tar.gz",
+          "size": 6915,
+          "digest": "sha256:5307743caa8e3af49c03cd8c41b861a34940fb46fa4027eac8055cf01fbb2da5",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/optional-dicts-v1-32807835203b4670/qiwo-optional-animal.tar.gz"
+        },
+        {
+          "name": "qiwo-optional-composite.tar.gz",
+          "size": 7179062,
+          "digest": "sha256:45823a362a2d0edc63cd74f9fdca709041feb4d8e07d9fb56739c87f28b80617",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/optional-dicts-v1-32807835203b4670/qiwo-optional-composite.tar.gz"
+        },
+        {
+          "name": "qiwo-optional-food.tar.gz",
+          "size": 1248639,
+          "digest": "sha256:00b63e11fa960feb65b29d531985b6ec0734c8f3be2ddbcdcf0c61f2ebaaeca6",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/optional-dicts-v1-32807835203b4670/qiwo-optional-food.tar.gz"
+        },
+        {
+          "name": "qiwo-optional-game.tar.gz",
+          "size": 1858351,
+          "digest": "sha256:8a9b18e6f59d2c736c9db3f33b244cb17d7ba97c9595d4eaf4e3c6affe082ad6",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/optional-dicts-v1-32807835203b4670/qiwo-optional-game.tar.gz"
+        },
+        {
+          "name": "qiwo-optional-history.tar.gz",
+          "size": 288825,
+          "digest": "sha256:56c294d1b37e0e3fbe1fcdb9ab4eae42443bce4c6a7ccf0918c942324f0e0717",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/optional-dicts-v1-32807835203b4670/qiwo-optional-history.tar.gz"
+        },
+        {
+          "name": "qiwo-optional-industry_product.tar.gz",
+          "size": 37184,
+          "digest": "sha256:6f76b0b3ef7f098e938f58e1dedb9917e4dc28a475fca04b84860349bfac8085",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/optional-dicts-v1-32807835203b4670/qiwo-optional-industry_product.tar.gz"
+        },
+        {
+          "name": "qiwo-optional-inputmethod.tar.gz",
+          "size": 1978,
+          "digest": "sha256:227b8de867932681fe0d809650825b11069e01c2a0648d12b5ac9264631a2769",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/optional-dicts-v1-32807835203b4670/qiwo-optional-inputmethod.tar.gz"
+        },
+        {
+          "name": "qiwo-optional-literature.tar.gz",
+          "size": 612892,
+          "digest": "sha256:a7bf9922eca41b54b3fa202a50e5824ded367001bf305f6c4466685382b6e16d",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/optional-dicts-v1-32807835203b4670/qiwo-optional-literature.tar.gz"
+        },
+        {
+          "name": "qiwo-optional-luna.tar.gz",
+          "size": 911814,
+          "digest": "sha256:b696e23f4aa21582d1c10c4b681336eda79b557c535179ebfb2437eb4070ad75",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/optional-dicts-v1-32807835203b4670/qiwo-optional-luna.tar.gz"
+        },
+        {
+          "name": "qiwo-optional-medication.tar.gz",
+          "size": 1689119,
+          "digest": "sha256:c05a9d2cc6ac6d2cb8081f51acb2d5100bbfe23cd868445533bb69ffb6b18082",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/optional-dicts-v1-32807835203b4670/qiwo-optional-medication.tar.gz"
+        },
+        {
+          "name": "qiwo-optional-name.tar.gz",
+          "size": 238649,
+          "digest": "sha256:6b7467f2d84d48a3d820789bbf04f83ea56069475068dce061ef72c5d3cfbcae",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/optional-dicts-v1-32807835203b4670/qiwo-optional-name.tar.gz"
+        },
+        {
+          "name": "qiwo-optional-shulihua.tar.gz",
+          "size": 409683,
+          "digest": "sha256:11c6cfc1f049ca1b372ec5f6ec6a93062870e51f121c9befea3beea5af6c71ee",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/optional-dicts-v1-32807835203b4670/qiwo-optional-shulihua.tar.gz"
+        },
+        {
+          "name": "qiwo-optional-sport.tar.gz",
+          "size": 199074,
+          "digest": "sha256:f681107427d86f6736749814053684d7b6007a07ca5ddeaad60c20b63b7145f2",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/optional-dicts-v1-32807835203b4670/qiwo-optional-sport.tar.gz"
+        }
+      ]
+    },
+    {
       "tag_name": "mac-v0.1.7",
       "html_url": "https://github.com/LeaWron/qiwo-releases/releases/tag/mac-v0.1.7",
       "draft": false,
