@@ -2,6 +2,20 @@
   "schema": 1,
   "releases": [
     {
+      "tag_name": "win-v0.2.18.5",
+      "html_url": "https://github.com/LeaWron/qiwo-releases/releases/tag/win-v0.2.18.5",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "qiwo-0.2.18.5-installer.exe",
+          "size": 31052336,
+          "digest": "sha256:5ad8e53eedaae9a65d079378a26e82eb3acf6223ae52f973e6d0a3239af27ed4",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/win-v0.2.18.5/qiwo-0.2.18.5-installer.exe"
+        }
+      ]
+    },
+    {
       "tag_name": "win-v0.2.18.4",
       "html_url": "https://github.com/LeaWron/qiwo-releases/releases/tag/win-v0.2.18.4",
       "draft": false,
