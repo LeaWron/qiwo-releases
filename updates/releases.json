@@ -162,6 +162,26 @@
       ]
     },
     {
+      "tag_name": "mac-v0.1.11",
+      "html_url": "https://github.com/LeaWron/qiwo-releases/releases/tag/mac-v0.1.11",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "Qiwo-0.1.11-update.tar.gz",
+          "size": 42177045,
+          "digest": "sha256:591a1caec50f61356be11f7f59c9dbc293dd7ab3bab66a60c249346035314128",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/mac-v0.1.11/Qiwo-0.1.11-update.tar.gz"
+        },
+        {
+          "name": "Qiwo-macOS-0.1.11.tar.gz",
+          "size": 42183211,
+          "digest": "sha256:0a66e07d09f6cdf9b36e15097519d498431d391a22a8a6eb67e9f9832feddedf",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/mac-v0.1.11/Qiwo-macOS-0.1.11.tar.gz"
+        }
+      ]
+    },
+    {
       "tag_name": "mac-v0.1.10",
       "html_url": "https://github.com/LeaWron/qiwo-releases/releases/tag/mac-v0.1.10",
       "draft": false,
