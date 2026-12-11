@@ -364,6 +364,26 @@
       ]
     },
     {
+      "tag_name": "android-v0.2.13",
+      "html_url": "https://github.com/LeaWron/qiwo-releases/releases/tag/android-v0.2.13",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "com.qiwo.inputmethod-0.2.13-arm64-v8a-release.apk",
+          "size": 71215705,
+          "digest": "sha256:67bb43bd1fb8acb1da1cc314d65b6343cfe1d72242447226772525553e2575fd",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/android-v0.2.13/com.qiwo.inputmethod-0.2.13-arm64-v8a-release.apk"
+        },
+        {
+          "name": "com.qiwo.inputmethod-0.2.13-armeabi-v7a-release.apk",
+          "size": 69745790,
+          "digest": "sha256:ec316ee5614d929ba8c13c711aa984a607a65c82550922a4563fa488bb94b394",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/android-v0.2.13/com.qiwo.inputmethod-0.2.13-armeabi-v7a-release.apk"
+        }
+      ]
+    },
+    {
       "tag_name": "android-v0.2.12",
       "html_url": "https://github.com/LeaWron/qiwo-releases/releases/tag/android-v0.2.12",
       "draft": false,
