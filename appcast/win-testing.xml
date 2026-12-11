@@ -5,13 +5,13 @@
     <description>齐我输入法 Windows 端测试版更新源</description>
     <language>zh-cn</language>
     <item>
-      <title>齐我输入法 0.2.18.4</title>
-      <sparkle:releaseNotesLink>https://github.com/LeaWron/qiwo-releases/releases/tag/win-v0.2.18.4</sparkle:releaseNotesLink>
-      <pubDate>Fri, 11 Dec 2026 07:38:02 GMT</pubDate>
+      <title>齐我输入法 0.2.18.5</title>
+      <sparkle:releaseNotesLink>https://github.com/LeaWron/qiwo-releases/releases/tag/win-v0.2.18.5</sparkle:releaseNotesLink>
+      <pubDate>Fri, 11 Dec 2026 13:17:00 GMT</pubDate>
       <enclosure
-        url="https://github.com/LeaWron/qiwo-releases/releases/download/win-v0.2.18.4/qiwo-0.2.18.4-installer.exe"
-        sparkle:version="0.2.18.4"
-        sparkle:shortVersionString="0.2.18.4"
+        url="https://github.com/LeaWron/qiwo-releases/releases/download/win-v0.2.18.5/qiwo-0.2.18.5-installer.exe"
+        sparkle:version="0.2.18.5"
+        sparkle:shortVersionString="0.2.18.5"
         sparkle:os="windows"
         type="application/octet-stream" />
     </item>
