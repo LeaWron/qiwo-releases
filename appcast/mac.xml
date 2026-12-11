@@ -4,15 +4,15 @@
     <title>齐我输入法 macOS 更新</title>
     <link>https://raw.githubusercontent.com/LeaWron/qiwo-releases/main/appcast/mac.xml</link>
     <item>
-      <title>齐我输入法 0.1.9</title>
+      <title>齐我输入法 0.1.10</title>
       <!-- 没有这一行的话，Sparkle 的更新弹窗只显示版本号，用户看不到
            这版改了什么。指向 release 页面，内容就是上面
            release-notes.sh 生成的那份。qiwo-win 的 appcast 同理。 -->
-      <sparkle:releaseNotesLink>https://github.com/LeaWron/qiwo-releases/releases/tag/mac-v0.1.9</sparkle:releaseNotesLink>
-      <pubDate>Fri, 11 Dec 2026 07:28:22 +0000</pubDate>
-      <sparkle:version>0.1.9</sparkle:version>
+      <sparkle:releaseNotesLink>https://github.com/LeaWron/qiwo-releases/releases/tag/mac-v0.1.10</sparkle:releaseNotesLink>
+      <pubDate>Fri, 11 Dec 2026 07:44:33 +0000</pubDate>
+      <sparkle:version>0.1.10</sparkle:version>
       <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-      <enclosure url="https://github.com/LeaWron/qiwo-releases/releases/download/mac-v0.1.9/Qiwo-0.1.9-update.tar.gz" sparkle:edSignature="71Z28LLb6OnA6A/7xO6d/KtExdDq6r0/l0g5ZqV4wUViDFOXK8dSbnp6iW5CuwuU6Q9THLFcs6n2PGNZClpqCw==" length="41977324" type="application/octet-stream"/>
+      <enclosure url="https://github.com/LeaWron/qiwo-releases/releases/download/mac-v0.1.10/Qiwo-0.1.10-update.tar.gz" sparkle:edSignature="UgKF4CdmAjyfjaFHxvqE7y6ZwSRsMwKriM83cN6JeVoBcRbwhShVMCQw5AouRI7pVuL4yDj1KmFMjRhAzTtJDA==" length="41977411" type="application/octet-stream"/>
     </item>
   </channel>
 </rss>
