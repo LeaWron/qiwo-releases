@@ -210,6 +210,20 @@
       ]
     },
     {
+      "tag_name": "ibus-v0.1.10",
+      "html_url": "https://github.com/LeaWron/qiwo-releases/releases/tag/ibus-v0.1.10",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "qiwo-ibus-0.1.10.tar.gz",
+          "size": 30226192,
+          "digest": "sha256:78fcc5e6f39905a45d5c1e2f7db026f57910afa97a03036d669f98db6a95d12b",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/ibus-v0.1.10/qiwo-ibus-0.1.10.tar.gz"
+        }
+      ]
+    },
+    {
       "tag_name": "fcitx5-v0.1.11",
       "html_url": "https://github.com/LeaWron/qiwo-releases/releases/tag/fcitx5-v0.1.11",
       "draft": false,
