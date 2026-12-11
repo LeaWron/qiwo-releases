@@ -13,7 +13,7 @@ Qiwo Input Method —— 基于 [RIME | 中州韵输入法引擎](https://rime.i
 |------|----------|------|------|
 | Windows | `win-v*` | 0.2.17.1 | 单个安装器，内含 x64 与 32 位组件；ARM64 的 Win11 装 x64 那份。可与小狼毫共存 |
 | macOS | `mac-v*` | 0.1.5 | 压缩包附 `install.sh`；macOS 13.0+，通用二进制（Intel / Apple Silicon） |
-| Linux / IBus | `lin-v*` | [0.1.7](https://github.com/LeaWron/qiwo-releases/releases/tag/lin-v0.1.7) | IBus 引擎；压缩包附 `install.sh`，装到 `/usr` |
+| Linux / IBus | `ibus-v*`（历史 `lin-v0.1.0` 至 `lin-v0.1.9`） | [0.1.7](https://github.com/LeaWron/qiwo-releases/releases/tag/lin-v0.1.7) | IBus 引擎；压缩包附 `install.sh`，装到 `/usr` |
 | Linux / Fcitx5 | `fcitx5-v*` | [0.1.8](https://github.com/LeaWron/qiwo-releases/releases/tag/fcitx5-v0.1.8) | Ubuntu 26.04 amd64 / X11；独立 deb，内置助手；Qt 私有 ABI 6.10.2 |
 | Android | `android-v*` | [0.2.11](https://github.com/LeaWron/qiwo-releases/releases/tag/android-v0.2.11) | 单 APK，装完即用（内置白霜）；Android 6.0+，四个 ABI 各一个包 |
 | Android 助手插件 | `companion-android-v*` | [0.1.18](https://github.com/LeaWron/qiwo-releases/releases/tag/companion-android-v0.1.18) | 独立 APK，需输入法 0.2.11；与本体使用相同 ABI |
@@ -88,7 +88,7 @@ qiwo-fcitx5-setup enable
 
 源码与构建说明位于 [qiwo-fcitx5](https://github.com/LeaWron/qiwo-fcitx5)（当前为私有源码仓库）。
 
-0.1.2 起支持应用内更新：打开“齐我输入法设置”自动检查版本，或从托盘“检查更新”进入，有新版本时点击“立即更新”并完成系统授权。下载先校验，安装前备份词库，完成后恢复输入法并重新打开助手。0.1.1 首次升级需要手动安装最新版。不要安装 `lin-v*` 的 IBus 更新包。升级前结束输入和同步、关闭助手并退出 Fcitx5；安装新包后运行 `qiwo-fcitx5-setup enable`。回退使用 `qiwo-fcitx5-setup rollback`，用户词库与设备 ID 保留。
+0.1.2 起支持应用内更新：打开“齐我输入法设置”自动检查版本，或从托盘“检查更新”进入，有新版本时点击“立即更新”并完成系统授权。下载先校验，安装前备份词库，完成后恢复输入法并重新打开助手。0.1.1 首次升级需要手动安装最新版。Fcitx5 请使用 `fcitx5-v*` 更新包；IBus 包使用 `ibus-v*` 或历史 `lin-v*` 标签。升级前结束输入和同步、关闭助手并退出 Fcitx5；安装新包后运行 `qiwo-fcitx5-setup enable`。回退使用 `qiwo-fcitx5-setup rollback`，用户词库与设备 ID 保留。
 
 0.1.3 起支持定时自动同步：在设置中填写自动同步间隔并保存，0 关闭，1–10080 分钟开启。由 Fcitx5 本体执行，关闭助手仍有效；输入、部署或更新期间延后，失败后按间隔重试。旧配置默认关闭。
 
