@@ -1,0 +1,40 @@
+name: Review Wanxiang LTS model
+on:
+  schedule:
+    - cron: '37 4 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency: wanxiang-model-check
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check upstream LTS asset
+        id: model
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 tools/check_wanxiang_upstream.py --report /tmp/wanxiang-model-pr.md
+          if ! git diff --quiet -- updates/grammar-models.json; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Validate catalog and release index
+        run: |
+          python3 -m json.tool updates/grammar-models.json > /dev/null
+          python3 -m unittest discover -s tools -p 'test_*.py' -v
+      - uses: peter-evans/create-pull-request@v8
+        if: steps.model.outputs.changed == 'true'
+        with:
+          base: main
+          branch: automation/wanxiang-model-update
+          title: Review Wanxiang LTS grammar model update
+          commit-message: Update Wanxiang LTS grammar model metadata
+          body-path: /tmp/wanxiang-model-pr.md
+          add-paths: updates/grammar-models.json
