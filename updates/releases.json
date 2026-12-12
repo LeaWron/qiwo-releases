@@ -70,6 +70,26 @@
       ]
     },
     {
+      "tag_name": "android-v0.2.15",
+      "html_url": "https://github.com/LeaWron/qiwo-releases/releases/tag/android-v0.2.15",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "com.qiwo.inputmethod-0.2.15-arm64-v8a-release.apk",
+          "size": 71333395,
+          "digest": "sha256:09acb4e47ce60fc94dd918053b4d5b700b72d5dc29db19b9825f5b69ebf1d9ff",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/android-v0.2.15/com.qiwo.inputmethod-0.2.15-arm64-v8a-release.apk"
+        },
+        {
+          "name": "com.qiwo.inputmethod-0.2.15-armeabi-v7a-release.apk",
+          "size": 69996648,
+          "digest": "sha256:147d14438fb22c72b80427d956e525f320b7c67e3e0735b1e32bc7502866ff91",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/android-v0.2.15/com.qiwo.inputmethod-0.2.15-armeabi-v7a-release.apk"
+        }
+      ]
+    },
+    {
       "tag_name": "win-v0.2.18.5",
       "html_url": "https://github.com/LeaWron/qiwo-releases/releases/tag/win-v0.2.18.5",
       "draft": false,
