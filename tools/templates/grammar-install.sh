@@ -2,6 +2,7 @@
 @CONSTANTS@
 
 qiwo_grammar_init() {
+  grammar_owner=""
   grammar_mode=ask
   grammar_explicit=0
   grammar_file="${QIWO_GRAMMAR_FILE:-}"
@@ -20,20 +21,48 @@ qiwo_grammar_init() {
 }
 
 qiwo_grammar_priv() {
-  if [[ -w "$grammar_target" || "$(id -u)" -eq 0 ]]; then
+  if [[ -n "$grammar_owner" ]]; then
+    run_as_login_user "$@"
+  elif [[ -w "$grammar_target" || "$(id -u)" -eq 0 ]]; then
     "$@"
   else
     sudo "$@"
   fi
 }
 
+qiwo_grammar_verified() {
+  local file="$1" actual size
+  [[ -f "$file" ]] || return 1
+  size="$(wc -c < "$file")" || return 1
+  [[ "$size" -eq "$QIWO_MODEL_SIZE" ]] || return 1
+  if [[ "$grammar_hash_tool" == shasum ]]; then
+    actual="$(shasum -a 256 "$file")" || return 1
+  else
+    actual="$(sha256sum "$file")" || return 1
+  fi
+  [[ "${actual%% *}" == "$QIWO_MODEL_SHA256" ]]
+}
+
+qiwo_grammar_enabled() {
+  [[ -f "$1" ]] && grep -Eq "^[[:space:]]*language:[[:space:]]*['\"]?${QIWO_MODEL_FILENAME%.gram}['\"]?([[:space:]]|$)" "$1"
+}
+
 qiwo_grammar_prepare() (
   # The subshell owns its cleanup trap, without changing the main installer's traps.
-  local work actual url
-  work="$(mktemp -d "${TMPDIR:-/tmp}/qiwo-grammar.XXXXXX")" || return 1
+  local work url reuse=0 work_root="${TMPDIR:-/tmp}"
+  if [[ -n "$grammar_owner" && "$(id -un)" != "$grammar_owner" ]]; then
+    work_root=/tmp
+  fi
+  work="$(mktemp -d "$work_root/qiwo-grammar.XXXXXX")" || return 1
   trap 'rm -rf "$work"' EXIT
   if [[ "$grammar_mode" == file ]]; then
     cp -- "$grammar_file" "$work/model" || return 1
+  elif qiwo_grammar_verified "$grammar_target/$QIWO_MODEL_FILENAME"; then
+    echo "Wanxiang grammar already installed (SHA-256 verified), skipping download."
+    if qiwo_grammar_enabled "$grammar_target/qiwo_grammar.yaml"; then
+      return 0
+    fi
+    reuse=1
   else
     url="$QIWO_MODEL_URL"
     if [[ -n "$grammar_mirror" ]]; then
@@ -42,38 +71,40 @@ qiwo_grammar_prepare() (
     curl -fSL --connect-timeout 20 --max-time 1800 --retry 2 \
       --output "$work/model" "$url" || return 1
   fi
-  # A bypass is permitted only for explicit local imports, never downloads.
-  if [[ "$grammar_mode" != file || "$grammar_skip_sha256" != 1 ]]; then
-    if [[ "$grammar_hash_tool" == shasum ]]; then
-      actual="$(shasum -a 256 "$work/model")" || return 1
-    else
-      actual="$(sha256sum "$work/model")" || return 1
-    fi
-    actual="${actual%% *}"
-    if [[ "$actual" != "$QIWO_MODEL_SHA256" ]]; then
-      echo "ERROR: grammar SHA-256 mismatch (expected $QIWO_MODEL_SHA256, got $actual)" >&2
+  if [[ "$reuse" == 0 ]]; then
+    [[ -s "$work/model" ]] || return 1
+    if [[ "$grammar_mode" == file && "$grammar_skip_sha256" == 1 ]]; then
+      echo "WARNING: skipping SHA-256 for the explicitly supplied local grammar file." >&2
+    elif ! qiwo_grammar_verified "$work/model"; then
+      echo "ERROR: grammar size or SHA-256 mismatch (expected $QIWO_MODEL_SHA256)" >&2
       return 1
     fi
-  else
-    echo "WARNING: skipping SHA-256 for the explicitly supplied local grammar file." >&2
   fi
-  [[ -s "$work/model" ]] || return 1
   cat > "$work/config" <<'QIWO_GRAMMAR_CONFIG'
 @CONFIG@
 QIWO_GRAMMAR_CONFIG
+  # A sudo-launched macOS installer must write user data as the login user.
+  if [[ -n "$grammar_owner" && "$(id -un)" != "$grammar_owner" ]]; then
+    chown "$grammar_owner" "$work"/* "$work" || return 1
+  fi
   qiwo_grammar_priv mkdir -p "$grammar_target" || return 1
   # Stage on the destination filesystem. Enable the configuration only after
   # the model is installed; restore an earlier model if the config swap fails.
   qiwo_grammar_priv bash -s -- "$grammar_target" "$QIWO_MODEL_FILENAME" \
-    "$work/model" "$work/config" <<'QIWO_GRAMMAR_COMMIT'
+    "$work/model" "$work/config" "$reuse" <<'QIWO_GRAMMAR_COMMIT'
 set -euo pipefail
 root="$1"
 name="$2"
 txn="$(mktemp -d "$root/.qiwo-grammar.XXXXXX")"
 trap 'rm -rf "$txn"' EXIT
-cp "$3" "$txn/model"
 cp "$4" "$txn/config"
-chmod 644 "$txn/model" "$txn/config"
+chmod 644 "$txn/config"
+if [[ "$5" == 1 ]]; then
+  mv "$txn/config" "$root/qiwo_grammar.yaml"
+  exit 0
+fi
+cp "$3" "$txn/model"
+chmod 644 "$txn/model"
 if [[ -e "$root/$name" ]]; then
   mv "$root/$name" "$txn/previous-model"
 fi
@@ -103,7 +134,7 @@ qiwo_grammar_install() {
   if qiwo_grammar_prepare; then
     echo "==> Wanxiang grammar installed: $grammar_target/$QIWO_MODEL_FILENAME"
   else
-    echo "WARNING: 模型安装失败，已保留默认离线模式，主程序安装不受影响。" >&2
+    echo "WARNING: 模型安装失败，保留原有语法配置，主程序安装不受影响。" >&2
   fi
   return 0
 }

@@ -17,7 +17,7 @@ def outputs():
     assert len(model['sha256']) == 64 and model['size'] > 0
     config = 'grammar:\n' + ''.join(f'  {k}: {v}\n' for k, v in model['grammar_config'].items())
     constants = '\n'.join(f'QIWO_MODEL_{key}={shlex.quote(str(model[field]))}' for key, field in
-                          [('FILENAME', 'filename'), ('SHA256', 'sha256'), ('URL', 'url')])
+                          [('FILENAME', 'filename'), ('SIZE', 'size'), ('SHA256', 'sha256'), ('URL', 'url')])
     template = (ROOT / 'qiwo-releases/tools/templates/grammar-install.sh').read_text()
     block = BEGIN + '\n' + template.replace('@CONSTANTS@', constants).replace('@CONFIG@', config.rstrip()) + END
     result = {}

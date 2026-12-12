@@ -2,7 +2,7 @@
 """Isolated end-to-end installer tests. No system install, network or sudo needed.
 
 The real installer CLI/control flow runs with OS install/build boundaries stubbed.
-Only temporary script copies receive the small fixture's expected SHA-256; shipped
+Only temporary script copies receive the small fixture's size and SHA-256; shipped
 installers always retain the authoritative 366 MiB model hash.
 """
 import hashlib
@@ -15,6 +15,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import textwrap
 import threading
 import unittest
 
@@ -23,6 +24,8 @@ CATALOG = ROOT / 'qiwo-releases/updates/grammar-models.json'
 MODEL = json.loads(CATALOG.read_text())['models'][0]
 GOOD = b'qiwo test grammar fixture\n' * 128
 BAD = b'corrupt grammar\n'
+WRONG_HASH = b'!' * len(GOOD)
+ACTIVE = b'grammar:\n  language: wanxiang-lts-zh-hans\n  collocation_penalty: -17\n'
 FIXTURE_SHA = hashlib.sha256(GOOD).hexdigest()
 OFFLINE = b'grammar:\n  language: zh-moqi\n  non_collocation_penalty: -4\n'
 
@@ -62,7 +65,7 @@ class Installers(unittest.TestCase):
         cls.thread.join()
 
     def run_install(self, platform, options=(), env_extra=None, tty_answer=None,
-                    preserve_model=False):
+                    installed=None, config=None, bundle=None, bundle_config=ACTIVE):
         with tempfile.TemporaryDirectory(prefix='qiwo-grammar-test-') as folder:
             tmp = Path(folder)
             tools = tmp / 'bin'
@@ -71,7 +74,7 @@ class Installers(unittest.TestCase):
             work.mkdir()
             env = {k: v for k, v in os.environ.items()
                    if not k.startswith('QIWO_') and not k.lower().endswith('proxy')}
-            env.update(PATH=str(tools) + os.pathsep + os.environ['PATH'], TMPDIR=str(work),
+            env.update(HOME=str(tmp), PATH=str(tools) + os.pathsep + os.environ['PATH'], TMPDIR=str(work),
                        NO_PROXY='127.0.0.1,localhost')
             env.update(env_extra or {})
             local = tmp / 'local.gram'
@@ -90,6 +93,8 @@ class Installers(unittest.TestCase):
                 executable(tools / 'uname', '#!/bin/bash\necho Linux\n')
                 if not shutil.which('sha256sum'):
                     executable(tools / 'sha256sum', '#!/usr/bin/env python3\nimport sys,hashlib\nprint(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest()+"  "+sys.argv[1])\n')
+                (tree / 'qiwo-input-format-core').mkdir()
+                (tree / 'qiwo-input-format-core/Cargo.toml').touch()
                 (tree / 'qiwo-rime-data').mkdir()
                 (tree / 'qiwo-rime-data/rime_frost.schema.yaml').write_text('schema: {}\n')
                 sync = tmp / 'sync'
@@ -111,9 +116,6 @@ elif '--target' in args:
   f=r/name;f.parent.mkdir(parents=True,exist_ok=True);f.write_text(text)
 ''')
                 target = tmp / 'prefix/share/qiwo/rime-data'
-                if preserve_model:
-                    target.mkdir(parents=True)
-                    (target / MODEL['filename']).write_bytes(b'previous-model')
                 base_args = ['--prefix', str(tmp / 'prefix'), '--sync-bin', str(sync),
                              '--skip-setup', '--skip-ibus-restart']
             else:
@@ -144,12 +146,24 @@ os.execvp(args[0],args)
                 shared = app / 'Contents/SharedSupport'
                 shared.mkdir(parents=True)
                 (shared / 'qiwo_grammar.yaml').write_bytes(OFFLINE)
-                if preserve_model:
-                    (shared / MODEL['filename']).write_bytes(b'previous-model')
-                target = tmp / 'installed/Qiwo.app/Contents/SharedSupport'
+                shared_target = tmp / 'installed/Qiwo.app/Contents/SharedSupport'
+                if bundle is not None:
+                    shared_target.mkdir(parents=True)
+                    (shared_target / MODEL['filename']).write_bytes(bundle)
+                    (shared_target / 'qiwo_grammar.yaml').write_bytes(bundle_config)
+                target = tmp / 'Library/Rime'
                 base_args = ['--dstroot', str(tmp / 'installed'), '--keep-webdav-settings']
+            model_path = target / MODEL['filename']
+            if installed is not None or config is not None:
+                target.mkdir(parents=True)
+            if installed is not None:
+                model_path.write_bytes(installed)
+                original = model_path.stat().st_ino
+            if config is not None:
+                (target / 'qiwo_grammar.yaml').write_bytes(config)
             # Fixture-only pin substitution; never modify authoritative repo constants.
             text = text.replace(MODEL['sha256'], FIXTURE_SHA)
+            text = text.replace(f"QIWO_MODEL_SIZE={MODEL['size']}", f"QIWO_MODEL_SIZE={len(GOOD)}")
             executable(script, text)
             subprocess.run(['bash', '-n', str(script)], check=True)
             count = len(Handler.requests)
@@ -170,8 +184,13 @@ os.execvp(args[0],args)
                 self.assertIn('Main-postinstall-PASS', proc.stdout)
             self.assertFalse(list(work.iterdir()), proc.stderr)
             self.assertFalse(list(target.glob('.qiwo-grammar.*')), proc.stderr)
-            model_path = target / MODEL['filename']
-            return {'config': (target / 'qiwo_grammar.yaml').read_bytes(),
+            config_path = target / 'qiwo_grammar.yaml'
+            if platform == 'mac':
+                self.assertEqual((shared_target / 'qiwo_grammar.yaml').read_bytes(), OFFLINE)
+                if not config_path.exists():
+                    config_path = shared_target / 'qiwo_grammar.yaml'
+            return {'config': config_path.read_bytes(),
+                    'same_file': installed is not None and model_path.exists() and model_path.stat().st_ino == original,
                     'model': model_path.read_bytes() if model_path.exists() else None,
                     'requests': len(Handler.requests) - count,
                     'output': proc.stdout + proc.stderr}
@@ -208,7 +227,7 @@ os.execvp(args[0],args)
                         self.assertIn('SHA-256 mismatch', result['output'])
                     print(platform, name, 'PASS')
             with self.subTest(platform=platform, case='preserve-previous-model'):
-                result = self.run_install(platform, ('--grammar-file', '{bad}'), preserve_model=True)
+                result = self.run_install(platform, ('--grammar-file', '{bad}'), installed=b'previous-model')
                 self.assertEqual(result['model'], b'previous-model')
                 self.assertEqual(result['config'], OFFLINE)
                 print(platform, 'preserve-previous-model PASS')
@@ -219,6 +238,47 @@ os.execvp(args[0],args)
                 self.assertIn('[y/N]', result['output'])
                 print(platform, 'tty-default-no PASS')
 
+    def test_upgrade(self):
+        Handler.payload = GOOD
+        opt_in = ('--with-grammar', '--grammar-mirror', self.mirror)
+        for platform in ('linux', 'mac'):
+            for old in (GOOD, WRONG_HASH, BAD):
+                with self.subTest(platform=platform, size=len(old), valid=old == GOOD):
+                    result = self.run_install(platform, opt_in, installed=old, config=OFFLINE)
+                    self.assertEqual(result['requests'], 0 if old == GOOD else 1)
+                    self.assertEqual(result['model'], GOOD)
+                    self.assertIn(b'language: wanxiang-lts-zh-hans', result['config'])
+                    if old == GOOD:
+                        self.assertTrue(result['same_file'])
+                        self.assertIn('skipping download', result['output'])
+            for args in ((), ('--without-grammar',), opt_in):
+                with self.subTest(platform=platform, options=args):
+                    result = self.run_install(platform, args, installed=GOOD, config=ACTIVE)
+                    self.assertEqual(result['requests'], 0)
+                    self.assertTrue(result['same_file'])
+                    self.assertEqual(result['config'], ACTIVE)
+            result = self.run_install(platform, installed=GOOD, config=OFFLINE)
+            self.assertEqual(result['config'], OFFLINE)
+            self.assertEqual(result['requests'], 0)
+
+    def test_old_mac_bundle(self):
+        Handler.payload = GOOD
+        opt_in = ('--with-grammar', '--grammar-mirror', self.mirror)
+        for args in ((), ('--without-grammar',), opt_in):
+            result = self.run_install('mac', args, bundle=GOOD)
+            self.assertEqual(result['requests'], 0)
+            self.assertEqual(result['config'], ACTIVE)
+            self.assertEqual(result['model'], GOOD)
+        result = self.run_install('mac', bundle=GOOD, installed=GOOD, config=OFFLINE)
+        self.assertTrue(result['same_file'])
+        self.assertEqual(result['config'], OFFLINE)
+        result = self.run_install('mac', opt_in, bundle=GOOD, installed=WRONG_HASH)
+        self.assertEqual(result['requests'], 0)
+        self.assertEqual(result['model'], GOOD)
+        result = self.run_install('mac', opt_in, bundle=WRONG_HASH)
+        self.assertEqual(result['requests'], 1)
+        self.assertEqual(result['model'], GOOD)
+
     def test_catalog_and_generated(self):
         subprocess.run(['python3', str(ROOT / 'qiwo-releases/tools/sync_grammar_installers.py'),
                         '--check'], check=True)
@@ -228,6 +288,92 @@ os.execvp(args[0],args)
                 self.assertEqual(hashlib.file_digest(stream, 'sha256').hexdigest(), MODEL['sha256'])
             self.assertEqual(Path(path).stat().st_size, MODEL['size'])
             print('Authoritative local model size/SHA-256 PASS')
+
+    def test_ibus_binary_packages(self):
+        # Reproduce the workflow's script assembly, with /usr and OS operations
+        # redirected into the sandbox. Never invoke real sudo, IBus or ldconfig.
+        repo = ROOT / 'qiwo-ibus'
+        for workflow in ('commit-ci', 'pull-request-ci', 'release-ci'):
+            with self.subTest(workflow=workflow), tempfile.TemporaryDirectory() as folder:
+                pkg = Path(folder)
+                tools = pkg / 'bin'
+                tools.mkdir()
+                executable(tools / 'sudo', '#!/bin/bash\nexec "$@"\n')
+                for name in ('ibus-daemon', 'ldconfig'):
+                    executable(tools / name, '#!/bin/bash\nexit 0\n')
+                executable(tools / 'cp', """#!/bin/bash
+if [[ $1 == -a && $2 == --remove-destination ]]; then
+  shift 2
+  exec /bin/cp -R "$1" "$2"
+fi
+exec /bin/cp "$@"
+""")
+                if not shutil.which('sha256sum'):
+                    executable(tools / 'sha256sum', '#!/bin/bash\nexec shasum -a 256 "$@"\n')
+                env = {k: v for k, v in os.environ.items() if not k.startswith('QIWO_')}
+                prefix = pkg / 'prefix'
+                env.update(PATH=str(tools) + os.pathsep + os.environ['PATH'],
+                           PKG_DIR=str(pkg), PREFIX=str(prefix), QIWO_GRAMMAR_MIRROR=self.mirror)
+                yml = (repo / '.github/workflows' / (workflow + '.yml')).read_text()
+                start = yml.index("          sed -n '1,/^# END QIWO BINARY INSTALLER")
+                end = yml.index('          chmod +x ${PKG_DIR}/install.sh', start)
+                subprocess.run(['bash', '-ec', textwrap.dedent(yml[start:end])], cwd=repo,
+                               env=env, check=True)
+                script = pkg / 'install.sh'
+                text = script.read_text().replace('!= /usr', '!= "$PREFIX"')
+                text = text.replace(MODEL['sha256'], FIXTURE_SHA)
+                text = text.replace(f"QIWO_MODEL_SIZE={MODEL['size']}", f"QIWO_MODEL_SIZE={len(GOOD)}")
+                script.write_text(text)
+                subprocess.run(['bash', '-n', str(script)], check=True)
+                src = pkg / 'usr/share/qiwo/rime-data'
+                src.mkdir(parents=True)
+                (src / 'qiwo_grammar.yaml').write_bytes(OFFLINE)
+                target = prefix / 'share/qiwo/rime-data'
+                target.mkdir(parents=True)
+                (target / MODEL['filename']).write_bytes(GOOD)
+                config = target / 'qiwo_grammar.yaml'
+                count = len(Handler.requests)
+                for args, before in [((), ACTIVE), (('--with-grammar',), OFFLINE)]:
+                    config.write_bytes(before)
+                    proc = subprocess.run(['bash', str(script), *args], env=env, capture_output=True,
+                                          text=True, timeout=30)
+                    self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+                    self.assertEqual(len(Handler.requests), count)
+                    self.assertIn(b'language: wanxiang-lts-zh-hans', config.read_bytes())
+                    if not args:
+                        self.assertEqual(config.read_bytes(), ACTIVE)
+
+    @unittest.skipUnless(shutil.which('pwsh'), 'requires PowerShell')
+    def test_powershell_upgrade(self):
+        output = ROOT / 'qiwo-win/output'
+        for old, response in [(GOOD, GOOD), (WRONG_HASH, GOOD), (BAD, GOOD), (None, GOOD),
+                              (WRONG_HASH, WRONG_HASH)]:
+            with self.subTest(existing=old and len(old), valid=old == GOOD, download=response == GOOD), \
+                    tempfile.TemporaryDirectory() as folder:
+                data = Path(folder) / 'data'
+                data.mkdir()
+                model = data / MODEL['filename']
+                config = data / 'qiwo_grammar.yaml'
+                config.write_bytes(OFFLINE)
+                if old is not None:
+                    model.write_bytes(old)
+                (data.parent / 'curl.exe').symlink_to(shutil.which('curl'))
+                env = {k: v for k, v in os.environ.items()
+                       if not k.lower().endswith('proxy') and k != 'QIWO_GRAMMAR_MIRROR'}
+                env['NO_PROXY'] = '127.0.0.1'
+                Handler.payload = response
+                count = len(Handler.requests)
+                proc = subprocess.run(['pwsh', '-NoProfile', '-NonInteractive', '-File',
+                                       str(output / 'install-grammar.ps1'), '-DataDir', str(data),
+                                       '-DownloadUrl', self.mirror + 'model', '-ExpectedSize', str(len(GOOD)),
+                                       '-ExpectedSha256', FIXTURE_SHA, '-GrammarConfig', str(output / 'grammar-model.yaml')],
+                                      env=env, capture_output=True, text=True, timeout=30)
+                self.assertEqual(proc.returncode, int(response != GOOD), proc.stdout + proc.stderr)
+                self.assertEqual(len(Handler.requests) - count, int(old != GOOD))
+                self.assertEqual(model.read_bytes(), GOOD if response == GOOD else old)
+                self.assertEqual(config.read_bytes(), (output / 'grammar-model.yaml').read_bytes()
+                                 if response == GOOD else OFFLINE)
+                self.assertFalse(list(data.glob('.qiwo-grammar.*')))
 
     def test_nsis_static(self):
         text = (ROOT / 'qiwo-win/output/install.nsi').read_text()
@@ -257,6 +403,16 @@ os.execvp(args[0],args)
         self.assertIn('Get-FileHash -LiteralPath $incoming -Algorithm SHA256', helper)
         self.assertLess(helper.index('if ($actual -ine $ExpectedSha256)'),
                         helper.index('[IO.File]::Replace($incoming'))
+        self.assertIn('Get-FileHash -LiteralPath $model -Algorithm SHA256', helper)
+        self.assertIn('(Get-Item -LiteralPath $model).Length -eq $ExpectedSize', helper)
+        self.assertIn('.Hash -ieq $ExpectedSha256', helper)
+        self.assertRegex(helper, r'(?s)if \(\$reuse\) \{[^}]*skipping download[^}]*\} else \{\s*Get-WanxiangModel\s*\}')
+        self.assertLess(helper.index('if ($reuse)'), helper.index('[IO.File]::Replace($configStage'))
+        main = text.split('Section "Qiwo"', 1)[1].split('SectionEnd', 1)[0]
+        self.assertIn('File /x "qiwo_grammar.yaml"', main)
+        self.assertIn(r'${FileExists} "$INSTDIR\data\${QIWO_MODEL_FILENAME}"', main)
+        self.assertIn(r'${AndIf} ${FileExists} "$INSTDIR\data\qiwo_grammar.yaml"', main)
+        self.assertIn(r'File "data\qiwo_grammar.yaml"', main)
         self.assertIn('GetSystemWebProxy', helper)
         self.assertIn('QIWO_GRAMMAR_MIRROR', helper)
         self.assertIn('finally {', helper)
