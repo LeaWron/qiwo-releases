@@ -16,6 +16,26 @@
       ]
     },
     {
+      "tag_name": "fcitx5-v0.1.13",
+      "html_url": "https://github.com/LeaWron/qiwo-releases/releases/tag/fcitx5-v0.1.13",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "qiwo-fcitx5_0.1.13_amd64.deb",
+          "size": 27688294,
+          "digest": "sha256:022a5e872a22f2698286eb132d737ec301f8e3e5ba3b515fed56b2a7d37fd843",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/fcitx5-v0.1.13/qiwo-fcitx5_0.1.13_amd64.deb"
+        },
+        {
+          "name": "release-SHA256SUMS.txt",
+          "size": 95,
+          "digest": "sha256:ac4816a7dc0c0808a8d55f919ba4a5899969dbe5644cc481ca7f093ac8679aba",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/fcitx5-v0.1.13/release-SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
       "tag_name": "win-v0.2.18.5",
       "html_url": "https://github.com/LeaWron/qiwo-releases/releases/tag/win-v0.2.18.5",
       "draft": false,
