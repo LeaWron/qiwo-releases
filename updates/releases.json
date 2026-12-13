@@ -172,6 +172,62 @@
       ]
     },
     {
+      "tag_name": "companion-v0.1.24",
+      "html_url": "https://github.com/LeaWron/qiwo-releases/releases/tag/companion-v0.1.24",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "companion-manifest.json",
+          "size": 1233,
+          "digest": "sha256:40e76c3fd1dc6c981225fc3b89729ef70ee8e05d36a865b5f913a7fe2fe18d4a",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/companion-v0.1.24/companion-manifest.json"
+        },
+        {
+          "name": "qiwo-companion_0.1.24_amd64.AppImage",
+          "size": 91531768,
+          "digest": "sha256:ae8f877dd8e452639b34f3c45404ff60f89cef4682dd353bfae6ba9a6558045b",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/companion-v0.1.24/qiwo-companion_0.1.24_amd64.AppImage"
+        },
+        {
+          "name": "qiwo-companion_0.1.24_amd64.deb",
+          "size": 8813130,
+          "digest": "sha256:3ebed646df8c9b730c57e8c884cc401a3bc45c0a2480e22146fb0ee2f41fb5c3",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/companion-v0.1.24/qiwo-companion_0.1.24_amd64.deb"
+        },
+        {
+          "name": "qiwo-companion_0.1.24_linux-bin.tar.gz",
+          "size": 8489343,
+          "digest": "sha256:5504b23b0abc22e750be9731fc0ce6d8e91fbf24832bcd91da70ed69e00f8b7a",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/companion-v0.1.24/qiwo-companion_0.1.24_linux-bin.tar.gz"
+        },
+        {
+          "name": "qiwo-companion_0.1.24_macos-app.tar.gz",
+          "size": 14093396,
+          "digest": "sha256:dca7a1b3b1b42ead64cfc3f9f2693b683461466de4aefebcbd8c15d51c6c7bf7",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/companion-v0.1.24/qiwo-companion_0.1.24_macos-app.tar.gz"
+        },
+        {
+          "name": "qiwo-companion_0.1.24_portable.exe",
+          "size": 20017664,
+          "digest": "sha256:3137a06b55a7cf0b16933fd99a3d84b9b7b0ee8f66a6f6e59e8e633eb6e2ec97",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/companion-v0.1.24/qiwo-companion_0.1.24_portable.exe"
+        },
+        {
+          "name": "qiwo-companion_0.1.24_universal.dmg",
+          "size": 14176278,
+          "digest": "sha256:4df2e6133633930f36f3edc5f9458c7be943baf8777f1a625657aba8ef6c4329",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/companion-v0.1.24/qiwo-companion_0.1.24_universal.dmg"
+        },
+        {
+          "name": "qiwo-companion_0.1.24_x64-setup.exe",
+          "size": 5174379,
+          "digest": "sha256:9633276996782766fb2e3b20f4270d4046be532802707bdbaaa1ccd38691ed26",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/companion-v0.1.24/qiwo-companion_0.1.24_x64-setup.exe"
+        }
+      ]
+    },
+    {
       "tag_name": "companion-android-v0.1.23",
       "html_url": "https://github.com/LeaWron/qiwo-releases/releases/tag/companion-android-v0.1.23",
       "draft": false,
