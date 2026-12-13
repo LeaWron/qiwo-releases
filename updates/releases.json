@@ -2,6 +2,26 @@
   "schema": 1,
   "releases": [
     {
+      "tag_name": "mac-v0.1.14",
+      "html_url": "https://github.com/LeaWron/qiwo-releases/releases/tag/mac-v0.1.14",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "Qiwo-0.1.14-update.tar.gz",
+          "size": 46528019,
+          "digest": "sha256:79f34a4f1cee42942a6e58baab766787f3cf3d23b6ca81adf43c11b23ef14a7a",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/mac-v0.1.14/Qiwo-0.1.14-update.tar.gz"
+        },
+        {
+          "name": "Qiwo-macOS-0.1.14.tar.gz",
+          "size": 46527466,
+          "digest": "sha256:3a7508a6875b3be496ae58db79e4f91725cb62332e2ebe958b34f1d5cfd99ab5",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/mac-v0.1.14/Qiwo-macOS-0.1.14.tar.gz"
+        }
+      ]
+    },
+    {
       "tag_name": "ibus-v0.1.13",
       "html_url": "https://github.com/LeaWron/qiwo-releases/releases/tag/ibus-v0.1.13",
       "draft": false,
