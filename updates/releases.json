@@ -2,6 +2,20 @@
   "schema": 1,
   "releases": [
     {
+      "tag_name": "ibus-v0.1.13",
+      "html_url": "https://github.com/LeaWron/qiwo-releases/releases/tag/ibus-v0.1.13",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "qiwo-ibus-0.1.13.tar.gz",
+          "size": 32588649,
+          "digest": "sha256:97fcfaa7569cfdcb8cc00da42e24c4db5c2f923a0464474b51083741ea20db8e",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/ibus-v0.1.13/qiwo-ibus-0.1.13.tar.gz"
+        }
+      ]
+    },
+    {
       "tag_name": "win-v0.2.18.8",
       "html_url": "https://github.com/LeaWron/qiwo-releases/releases/tag/win-v0.2.18.8",
       "draft": false,
