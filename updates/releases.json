@@ -2,6 +2,20 @@
   "schema": 1,
   "releases": [
     {
+      "tag_name": "win-v0.2.18.9",
+      "html_url": "https://github.com/LeaWron/qiwo-releases/releases/tag/win-v0.2.18.9",
+      "draft": false,
+      "prerelease": false,
+      "assets": [
+        {
+          "name": "qiwo-0.2.18.9-installer.exe",
+          "size": 32113179,
+          "digest": "sha256:7b5f60db6243b02fd83af9d21dbd8b3ef7ad65c9120b3872c07fc919f667516e",
+          "browser_download_url": "https://github.com/LeaWron/qiwo-releases/releases/download/win-v0.2.18.9/qiwo-0.2.18.9-installer.exe"
+        }
+      ]
+    },
+    {
       "tag_name": "mac-v0.1.14",
       "html_url": "https://github.com/LeaWron/qiwo-releases/releases/tag/mac-v0.1.14",
       "draft": false,
